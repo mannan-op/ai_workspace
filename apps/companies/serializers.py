@@ -12,3 +12,8 @@ class CompanySerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         ]
+
+        def validate_name(self, value):
+            if any(char.isdigit() for char in value):
+                raise serializers.ValidationError("Name cannot contain numbers")
+            return value

@@ -1,7 +1,8 @@
 from django.urls import path
-from .views import CompanyListCreateAPIView, CompanyRetrieveUpdateDestroyAPIView
+from .views import companyViewSet
+from rest_framework.routers import DefaultRouter
 
-urlpatterns = [
-    path("", CompanyListCreateAPIView.as_view(), name="company-list"),
-    path("<int:pk>/", CompanyRetrieveUpdateDestroyAPIView.as_view(), name="company-detail"),
-]
+router = DefaultRouter()
+router.register(r'companies', companyViewSet)
+
+urlpatterns = router.urls
